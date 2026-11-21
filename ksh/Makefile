@@ -12,6 +12,19 @@ DPSRCS +=	ksh.1
 # CCSTD   =	c11
 
 MKC_FEATURES +=	arc4random macro strlcpy strlcat
+MKC_CHECK_HEADERS +=	termios.h termio.h dirent.h ndir.h paths.h sys/dir.h \
+   sys/ndir.h sys/param.h sys/resource.h ulimit.h values.h
+MKC_CHECK_FUNCS3  +=	confstr:unistd.h
+MKC_CHECK_FUNCS2  +=	flock:sys/file.h setpgid:unistd.h getcwd:unistd.h getgroups:unistd.h \
+   getrusage:sys/resource.h killpg:signal.h setrlimit:sys/resource.h sigsetjmp:setjmp.h \
+   tcsetpgrp:unistd.h ulimit:ulimit.h
+MKC_CHECK_FUNCS1  +=	getpgid:unistd.h _setjmp:setjmp.h getwd:unistd.h nice:unistd.h \
+   strerror:string.h sysconf:unistd.h valloc:stdlib.h
+MKC_CHECK_FUNCS0  +=	getpagesize:unistd.h
+
+MKC_CHECK_VARS    +=	sys_siglist:signal.h sys_errlist:stdio.h,errno.h
+
+MKC_FUNC_OR_DEFINE.sigsetjmp = yes
 
 # needs tbl for the man page.
 # USETBL= 
