@@ -9,9 +9,6 @@ crunched_tools  +=	${t:${normprogname}}
 LDADD0          +=	${OBJDIR_${t}}/crunched_o.o
 .endfor
 
-.info "crunched_tools=${crunched_tools}"
-.info "LDADD0=${LDADD0}"
-
 crunched.conf:
 	echo srcdirs ${SRCTOP} > $@
 	echo progs ${crunched_tools} >> $@
