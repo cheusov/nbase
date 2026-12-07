@@ -4,6 +4,8 @@ WARNS          ?=	4
 
 CURSES_LIBNAME ?=	curses
 
+COPTS          ?=	-O3 -g
+
 CPPFLAGS +=	-D_GNU_SOURCE    # for glibc
 CPPFLAGS +=	-D__EXTENSIONS__ # for SunOS
 
