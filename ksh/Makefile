@@ -24,6 +24,8 @@ MKC_CHECK_FUNCS0  +=	getpagesize:unistd.h
 
 MKC_CHECK_VARS    +=	sys_siglist:signal.h sys_errlist:stdio.h,errno.h
 
+MKC_CHECK_CUSTOM  +=	custom_sys_errlist
+
 MKC_FUNC_OR_DEFINE.sigsetjmp = yes
 
 # needs tbl for the man page.

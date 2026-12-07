@@ -50,17 +50,15 @@
 #define HAVE_GCC_FUNC_ATTR 1
 
 /* Define if sys_errlist[] and sys_nerr are in the C library */
-#if defined(__GLIBC__) || defined(__NetBSD__)
+#if CUSTOM_CUSTOM_SYS_ERRLIST
 #define HAVE_SYS_ERRLIST 1
 #endif
 
 /* Define if sys_errlist[] and sys_nerr are defined in <errno.h> */
-//#if HAVE_VAR_SYS_ERRLIST_ERRNO_H || HAVE_VAR_SYS_ERRLIST_STDIO_H
-//#define SYS_ERRLIST_DECLARED
-//#endif
+#define SYS_ERRLIST_DECLARED
 
 /* Define if sys_siglist[] is in the C library */
-//#define HAVE_SYS_SIGLIST 1
+/* #define HAVE_SYS_SIGLIST 1 */
 
 /* Define if you have a sane <termios.h> header file */
 #if HAVE_HEADER_TERMIOS_H
