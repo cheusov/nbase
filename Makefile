@@ -1,12 +1,12 @@
 # TBD:
 #
-# biff calendar catman chio chroot crunchgen cu cvslatest date db dc
+# biff calendar catman chio cu cvslatest dc
 # df disklabel dump finger gcore gencat getaddrinfo getent gettext
 # iconv inetd infocmp ipcrm ipcrm ipcs ipcs ldd?  link locale lock
 # logger makenabdb man) (mesg mkesdb mklocale mkubootimage mt nbperf
-# nbperf nbsvtool newsyslog pagesize pathchk progress service sortinfo
-# spell stat stty talk tic time (tip, touch uname unlink usr.sbin
-# uuidgen vacation vgrind (whatis whereis write) xlint
+# nbperf nbsvtool newsyslog pagesize service sortinfo
+# stat stty talk tic time (tip, touch uname unlink usr.sbin
+# uuidgen vgrind (whatis write) xlint
 
 # Do not want to port:
 #
