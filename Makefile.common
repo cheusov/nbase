@@ -33,4 +33,14 @@ DOCDIR ?=		${DATADIR}/doc/nbase
 
 MKC_FEATURES +=	posix_getopt progname strlcpy strlcat err warn
 
+normprogname =	S/testcmd/test/:S/xinstall/install/:S/xlint/lint/
+
+.if defined(PROG)
+crunched_o: crunched_o.o
+crunched_o.o:
+	ld -r -o $@.tmp ${OBJS.${PROG}} && \
+	objcopy --redefine-sym main=_crunched_${PROG:${normprogname}}_stub -G _crunched_${PROG:${normalize_progname}}_stub $@.tmp $@
+CLEANDIR     +=	${.OBJDIR}/crunched_o.o ${.OBJDIR}/crunched_o.o.tmp
+.endif
+
 .include "./mk/imp.f_macro.mk"

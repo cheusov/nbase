@@ -42,7 +42,7 @@ MKC_FUNC_OR_DEFINE.makedev =	yes
 
 PROJECTS += apply asa nawk/bin banner base64 basename cal cat chmod chown      \
   chroot cksum cleantags \
-  cmp col colcrt colrm column comm compress cp crunch csplit ctags cut date    \
+  cmp col colcrt colrm column comm compress cp crunch crunched csplit ctags cut date    \
   deroff dd	\
   dirname domainname du echo ed env error expand expr false fgen find	\
   flock fmt fold fpr from fsplit getconf getopt grep head hexdump	\
@@ -205,6 +205,10 @@ SUBPRJ   +=	crunch/crunchgen:crunch crunch/crunchide:crunch
 
 LIBDEPS   =	${PROJECTS:S/^/compatlib:/}
 
-SUBPRJ   +=	doc nawk/bin:awk
+SUBPRJ        +=	doc nawk/bin:awk crunchgen:crunched
+
+SUBPRJ_DFLT   :=	${SUBPRJ:S/:/ /:Ncrunched}
+
+.include "crunched.mk"
 
 .include <mkc.mk>
