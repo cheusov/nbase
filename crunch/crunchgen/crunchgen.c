@@ -47,15 +47,14 @@ __RCSID("$NetBSD: crunchgen.c,v 1.94.8.1 2023/06/27 18:20:18 martin Exp $");
 #include <ctype.h>
 #include <string.h>
 #include <errno.h>
-#include <err.h>
-#include <util.h>
 
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/param.h>
 #include <sys/utsname.h>
 
-#include "mkc_posix_getopt.h"
+#include <mkc_posix_getopt.h>
+#include <mkc_efun.h>
 
 #define CRUNCH_VERSION	"20230623"
 
@@ -101,8 +100,8 @@ static var_t *evars = NULL;
 static char line[MAXLINELEN];
 
 static char confname[MAXPATHLEN], infilename[MAXPATHLEN];
-static char outmkname[MAXPATHLEN], outcfname[MAXPATHLEN], execfname[MAXPATHLEN];
-static char cachename[MAXPATHLEN], curfilename[MAXPATHLEN];
+static char outmkname[MAXPATHLEN+3], outcfname[MAXPATHLEN+3], execfname[MAXPATHLEN];
+static char cachename[MAXPATHLEN+7], curfilename[MAXPATHLEN];
 static char curdir[MAXPATHLEN];
 static char topdir[MAXPATHLEN];
 static char libdir[MAXPATHLEN] = "/usr/lib";
@@ -677,7 +676,7 @@ fillin_program_objs(prog_t *p, char *dirpath)
     int rc;
     int fd;
     FILE *f;
-    char tempfname[MAXPATHLEN];
+    char tempfname[MAXPATHLEN+12];
 
     /* discover the objs from the srcdir Makefile */
 

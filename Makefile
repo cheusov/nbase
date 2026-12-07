@@ -42,7 +42,7 @@ MKC_FUNC_OR_DEFINE.makedev =	yes
 
 PROJECTS += apply asa nawk/bin banner base64 basename cal cat chmod chown      \
   chroot cksum cleantags \
-  cmp col colcrt colrm column comm compress cp csplit ctags cut date    \
+  cmp col colcrt colrm column comm compress cp crunch csplit ctags cut date    \
   deroff dd	\
   dirname domainname du echo ed env error expand expr false fgen find	\
   flock fmt fold fpr from fsplit getconf getopt grep head hexdump	\
@@ -190,6 +190,11 @@ PROJECTS :=     ${PROJECTS:N${t}}
 .if ${PROJECTS:Mspell}
 PROJECTS +=	spell/spellprog
 SUBPRJ   +=	spell/spell:spell spell/spellprog:spell
+.endif
+
+.if ${PROJECTS:Mcrunch}
+PROJECTS +=	crunch/crunchgen crunch/crunchide
+SUBPRJ   +=	crunch/crunchgen:crunch crunch/crunchide:crunch
 .endif
 
 .if empty(MKC_ERR_MSG:U)

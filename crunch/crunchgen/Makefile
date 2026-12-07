@@ -10,6 +10,8 @@ crunched_skel.c: mkskel.sh crunched_main.c
 
 MKC_FEATURES +=	efun
 
+CFLAGS.check +=	-Wno-error=unused-result
+
 .include <mkc.prog.mk>
 
 #.ifndef HOSTPROG
