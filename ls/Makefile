@@ -1,16 +1,17 @@
-#	$NetBSD: Makefile,v 1.15 2020/05/17 23:34:11 christos Exp $
+PROG =	ls
 MAN  =	ls.1
 SRCS =	cmp.c ls.c main.c print.c util.c
 
 CPPFLAGS +=	-DHAVE_NBTOOL_CONFIG_H -I.
 
 MKC_REQUIRE_FUNCLIBS +=	fts_open:fts
+MKC_CHECK_HEADERS    +=	sys/acl.h
 
 .include <mkc.init.mk>
-.ifdef SMALLPROG
+
+.if !${HAVE_HEADER_SYS_ACL_H:U0}
 CPPFLAGS+= -DSMALL
 .endif
-
 
 CFLAGS.check   +=	-Wno-error=return-type
 
